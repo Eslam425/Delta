@@ -1,0 +1,193 @@
+<?xml version="1.0"?>
+<robot name="delta_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="common_materials.xacro"/>
+    <xacro:include filename="links.xacro"/>
+
+      <xacro:create_merged_leg suffix="_1" parent="con1" color="green"/>
+      <xacro:create_merged_leg suffix="_2" parent="con2" color="green"/>
+      <xacro:create_merged_leg suffix="_3" parent="con3" color="green"/>
+
+
+   <joint name="base" type="fixed">
+ 	     <parent link="world"/>
+ 	     <child link="link_0"/>
+       <axis xyz="0 0 0"/>
+       <origin xyz="0 0 ${-distance_arm_uav+distance_ground}" rpy="0 0 1.57"/>
+   </joint>
+
+
+    <joint name="link_0_JOINT_1" type="revolute">
+      <origin xyz="0 -${1.717/6*length_base} 0" rpy="0 0 0"/>
+    	<parent link="link_0"/>
+    	<child link="uleg_1"/>
+      <limit effort="20" velocity="1.0" lower="-1.1" upper="1.1" />
+      <axis xyz="1 0 0"/>
+    </joint>
+
+    <joint name="link_0_JOINT_2" type="revolute">
+      <origin xyz="${-length_base/4} ${1.717/4*length_base-1.717/6*length_base+0.005} 0" rpy="0 0 ${4*PI/3}"/>
+    	<parent link="link_0"/>
+    	<child link="uleg_2"/>
+      <limit effort="20" velocity="1.0" lower="-1.1" upper="1.1" />
+      <axis xyz="1 0 0"/>
+    </joint>
+
+    <joint name="link_0_JOINT_3" type="revolute">
+      <origin xyz="${length_base/4} ${1.717/4*length_base-1.717/6*length_base} 0" rpy="0 0 ${2*PI/3}"/>
+    	<parent link="link_0"/>
+    	<child link="uleg_3"/>
+      <limit effort="20" velocity="1.0" lower="-1.1" upper="1.1" />
+      <axis xyz="1 0 0"/>
+    </joint>
+    
+
+      <joint name="uleg1_con" type="continuous">
+    	   <origin xyz="0 -0.2 0" rpy="${PI/2-1.0358} 0 0"/>
+    	   <parent link="uleg_1"/>
+    	   <child link="con1"/>
+         <axis xyz="1 0 0"/>
+      </joint>
+
+
+        <joint name="uleg2_con" type="continuous">
+          <origin xyz="0 -0.2 0" rpy="${PI/2-1.0358} 0 0"/>
+          <parent link="uleg_2"/>
+          <child link="con2"/>
+          <axis xyz="1 0 0"/>
+        </joint>
+
+
+         <joint name="uleg3_con" type="continuous">
+           <origin xyz="0 -0.2 0" rpy="${PI/2-1.0358} 0 0"/>
+           <parent link="uleg_3"/>
+           <child link="con3"/>
+           <axis xyz="1 0 0"/>
+         </joint>
+
+         <joint name="con33_lleg_3" type="continuous">
+           <origin xyz="0 0 -0.51" rpy="0 0 0"/>
+         	 <parent link="lleg_3"/>
+         	 <child link="con33"/>
+           <axis xyz="0 1 0"/>
+         </joint>
+
+          <joint name="con23_lleg_2" type="continuous">
+            <origin xyz="0 0 -0.51" rpy="0 0 0"/>
+            <parent link="lleg_2"/>
+            <child link="con23"/>
+            <axis xyz="0 1 0"/>
+          </joint>
+
+         <joint name="con13_lleg_1" type="continuous">
+           <origin xyz="0 0 -0.51" rpy="0 0 0"/>
+           <parent link="lleg_1"/>
+           <child link="con13"/>
+           <axis xyz="0 1 0"/>
+         </joint>
+
+        <joint name='lleg1_base' type='continuous'>
+          <origin xyz=" 0 0 0" rpy="-0.5 0 0"/>
+          <parent link="con13"/>
+          <child link="low_base"/>
+          <axis xyz="1 0 0"/>
+        </joint>
+
+
+  
+
+       <transmission name="motor1_trans">
+         <type>transmission_interface/SimpleTransmission</type>
+         <joint name="link_0_JOINT_1">
+           <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+         </joint>
+         <actuator name="motor1">
+           <hardwareInterface>PositionJointInterface</hardwareInterface>
+           <mechanicalReduction>1.0</mechanicalReduction>
+           <motorTorqueConstant>1.0</motorTorqueConstant>
+         </actuator>
+       </transmission>
+        <gazebo reference="link_0_JOINT_1">
+          <erp>0.1</erp>
+          <stopKd value="100000000.0" />
+          <stopKp value="100000000.0" />
+          <fudgeFactor value="0.5" />
+       </gazebo>
+
+       <transmission name="motor2_trans">
+         <type>transmission_interface/SimpleTransmission</type>
+         <joint name="link_0_JOINT_2">
+           <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+         </joint>
+         <actuator name="motor2">
+           <hardwareInterface>PositionJointInterface</hardwareInterface>
+           <mechanicalReduction>1.0</mechanicalReduction>
+           <motorTorqueConstant>1.0</motorTorqueConstant>
+         </actuator>
+       </transmission>
+       
+        <gazebo reference="link_0_JOINT_2">
+          <erp>0.1</erp>
+          <stopKd value="100000000.0" />
+          <stopKp value="100000000.0" />
+          <fudgeFactor value="0.5" />
+       </gazebo>
+
+       <transmission name="motor3_trans">
+         <type>transmission_interface/SimpleTransmission</type>
+         <joint name="link_0_JOINT_3">
+           <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+         </joint>
+         <actuator name="motor3">
+           <hardwareInterface>PositionJointInterface</hardwareInterface>
+           <mechanicalReduction>1.0</mechanicalReduction>
+           <motorTorqueConstant>1.0</motorTorqueConstant>
+         </actuator>
+       </transmission>
+        <gazebo reference="link_0_JOINT_3">
+          <erp>0.1</erp>
+          <stopKd value="100000000.0" />
+          <stopKp value="100000000.0" />
+          <fudgeFactor value="0.5" />
+       </gazebo>
+
+       <!-- <gazebo>
+           <gazebo_ros_controller_manager name="gazebo_ros_controller_manager" plugin="libgazebo_ros_controller_manager.so">
+                <alwaysOn>true</alwaysOn>
+                <updateRate>1000.0</updateRate>
+                <robotNamespace></robotNamespace>
+                <robotParam>robot_description</robotParam>
+                <audio name="gazebo_ros_controller_manager_dummy_iface" />
+           </gazebo_ros_controller_manager>
+      </gazebo>
+
+
+        <gazebo>
+            <plugin name="gazebo_ros_f3d" filename="libgazebo_ros_f3d.so">
+                <alwaysOn>true</alwaysOn>
+                <updateRate>100.0</updateRate>
+                <bodyName>low_base</bodyName>
+                <topicName>base_link/f3d</topicName>
+                <frameName>${namespace}/low_base</frameName>
+            </plugin>
+        </gazebo> -->
+
+        <xacro:include filename="closed_loop_joints.xacro"/> 
+
+          <!-- <gazebo reference="con1"> <self_collide>false</self_collide> </gazebo>
+          <gazebo reference="con2"> <self_collide>false</self_collide> </gazebo>
+          <gazebo reference="con3"> <self_collide>false</self_collide> </gazebo>
+
+          <gazebo reference="lleg_1"> <self_collide>false</self_collide> </gazebo>
+          <gazebo reference="lleg_2"> <self_collide>false</self_collide> </gazebo>
+          <gazebo reference="lleg_3"> <self_collide>false</self_collide> </gazebo>
+
+          <gazebo reference="con13"> <self_collide>false</self_collide> </gazebo>
+          <gazebo reference="con23"> <self_collide>false</self_collide> </gazebo>
+          <gazebo reference="con33"> <self_collide>false</self_collide> </gazebo>
+
+          <gazebo reference="low_base"> <self_collide>false</self_collide> </gazebo>  -->
+ 
+
+
+</robot>

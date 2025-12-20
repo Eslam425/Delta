@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<robot  xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+        <gazebo>
+              <plugin filename="libignition-gazebo6-detachable-joint-system.so" 
+                      name="ignition::gazebo::systems::DetachableJoint">
+                    <parent_link>low_base</parent_link> 
+                    <child_model>delta_robot</child_model> 
+                    <child_link>con23</child_link>    
+                    <attach_topic>/delta/attach_leg2</attach_topic> 
+              </plugin>
+
+              <plugin filename="libignition-gazebo6-detachable-joint-system.so" 
+                      name="ignition::gazebo::systems::DetachableJoint">
+                  <parent_link>low_base</parent_link>  
+                  <child_model>delta_robot</child_model>
+                  <child_link>con33</child_link>
+                  <attach_topic>/delta/attach_leg3</attach_topic>
+              </plugin>
+
+        </gazebo>
+ 
+
+</robot>

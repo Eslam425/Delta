@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<robot  xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:property name="PI" value="3.1415926535897931"/>
+    <xacro:property name="width" value="0.01" /> <!-- all links -->
+
+
+    <xacro:property name="width_m" value="0.01" /> <!-- all links -->
+    <xacro:property name="length_m" value="0.03" /> <!-- all links -->
+
+    <xacro:property name="distance_ground" value="2" /> <!-- distance from ground if there is not a uav-->
+    <xacro:property name="distance_arm_uav" value="0.12" /> <!-- distance arm from uav-->
+    <xacro:property name="mass_base" value="0.48" /> <!-- base mass-->
+    <xacro:property name="mass_low_base" value="0.03" /> <!-- low base mass -->
+    <xacro:property name="length_base" value="0.3" /> <!-- base length -->
+    <xacro:property name="mass_uleg" value="0.0466" /> <!--upper leg mass-->
+    <xacro:property name="length_uleg" value="0.2" /> <!-- upper leg length -->
+    <xacro:property name="width_uleg" value="0.05" /> <!-- upper leg width -->
+
+    <xacro:property name="mass_lleg" value="0.04" /> <!-- low leg mass-->
+    <xacro:property name="length_lleg" value="0.51" /> <!-- low leg length-->
+    <xacro:property name="width_lleg" value="0.002" /> <!-- low leg width -->
+    <xacro:property name="mass_con" value="0.0173" /> <!-- connector mass-->
+
+    <xacro:property name="namespace" value="delta" />
+
+    <xacro:macro name="default_inertial2" params="mass length width">
+        <inertia ixx="${1/12*mass*(width*width+length*length)}" ixy="0.0" ixz="0.0"
+            iyy="${1/12*mass*(width*width+length*length)}" iyz="0.0"
+            izz="${1/12*mass*(width*width+width*width)}"/>
+    </xacro:macro>
+    <xacro:macro name="default_inertial3" params="mass length width">
+        <inertia ixx="${1/12*mass*(width*width+length*length)}" ixy="0.0" ixz="0.0"
+            iyy="${1/12*mass*(width*width+length*length)}" iyz="0.0"
+            izz="${1/12*mass*(length*length+length*length)}"/>
+    </xacro:macro>
+    <material name="red">
+        <color rgba="1 0 0 1"/>
+    </material>
+
+    <material name="green">
+        <color rgba="0 1 0 1"/>
+    </material>
+
+    <material name="blue">
+        <color rgba="0 0 1 1"/>
+    </material>
+
+    <material name="grey">
+        <color rgba="0.7 0.7 0.7 1"/>
+    </material>
+
+
+
+    <xacro:property name="joint_midpoint" value="0.005" />
+
+    <xacro:property name="rod_offset" value="0.025" />
+
+
+    <xacro:macro name="create_merged_leg" params="suffix parent color">
+    
+        <link name="lleg${suffix}">
+            
+            <inertial>
+                <origin xyz="0 0 ${-length_lleg/2}" rpy="0 0 0"/>
+                <mass value="${2 * mass_lleg}"/> 
+                <xacro:default_inertial3 mass="${2 * mass_lleg}"
+                                        width="${length_lleg}" 
+                                        length="${width_lleg}"
+                />
+            </inertial>
+
+            <collision>
+                <origin xyz="0 0 ${-length_lleg/2}" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder length="${length_lleg}" radius="${width_lleg}" />
+                </geometry>
+            </collision>
+
+            <visual>
+                <origin xyz="${rod_offset} 0 ${-length_lleg/2}" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder length="${length_lleg}" radius="${width_lleg}" />
+                </geometry>
+                <material name="${color}"/>
+            </visual>
+
+           <visual>
+             <origin xyz=" ${-rod_offset} 0 ${-length_lleg/2} " rpy="0 0 0"/>
+             <geometry>
+                 <cylinder length="${length_lleg}" radius="${width_lleg}" />
+             </geometry>
+             <material name="${color}"/>
+           </visual>
+
+           <visual>
+                <origin xyz="0 0 ${-length_lleg/2}" rpy="0 0 0"/>
+             <geometry>
+                 <cylinder length="${length_lleg}" radius="${width_lleg}" />
+             </geometry>
+             <material name="green"/>
+           </visual>
+
+
+        </link>
+
+        <joint name="con_lleg${suffix}" type="continuous">
+            <origin xyz="${joint_midpoint} 0 0" rpy="0 0 0"/>
+            <parent link="${parent}"/>
+            <child link="lleg${suffix}"/>
+            <axis xyz="0 1 0"/>
+        </joint>
+
+    </xacro:macro>
+</robot>

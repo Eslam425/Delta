@@ -1,0 +1,254 @@
+<?xml version="1.0"?>
+<robot  xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="world"/>
+
+   <link name="link_0">
+      <inertial>
+        <origin xyz="-0.0 -0.0 -0.0" rpy="0 0 0"/>
+        <mass value="${mass_base}"/>
+        <xacro:default_inertial3 mass="${mass_base}" length="${length_base}" width="${width_m}" />
+      </inertial>
+      <visual>
+        <origin xyz="-0.147 -0.085 -0.01" rpy="0 0 0"/>
+   	    <geometry>
+          <mesh filename="package://ros_delta_tr1/urdf/meshes/fixed_base2.dae" scale="0.001 0.001 0.001" />
+        </geometry>
+        <material name="grey"/>
+      </visual>
+
+      <visual>
+        <origin xyz="-0.0 0 ${distance_arm_uav/2}" rpy="0 0 0"/>
+        <geometry>
+   	      <box size="0.05 0.05 ${distance_arm_uav}  "/>
+        </geometry>
+        <material name="grey"/>
+      </visual>
+
+      <collision>
+        <origin xyz="-0.147 -0.085 -0.01" rpy="0 0 0"/>
+        <geometry>
+            <mesh filename="package://ros_delta_tr1/urdf/meshes/fixed_base2.dae" scale="0.001 0.001 0.001" />
+        </geometry>
+      </collision>
+    </link>
+
+    <link name='low_base'>
+          <inertial>
+            <origin xyz="${-length_m} ${length_m} 0" rpy="0 -0 0"/>
+            <mass value="${mass_low_base}"/>
+           	<xacro:default_inertial3 mass="${mass_low_base}" width="${length_m}" length="${length_m}" />
+          </inertial>
+          <visual name='low_base_visual'>
+            <origin xyz="-0.05 -0.015 -0.012" rpy="0 -0 0"/>
+    	      <geometry>
+              <mesh filename="package://ros_delta_tr1/urdf/meshes/Platform.STL" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="red"/>
+          </visual>
+    </link>
+
+    <link name="uleg_1">
+      <inertial>
+        <origin xyz="0 ${-length_uleg/2+width_uleg/2+0.004}  0 " rpy="${PI/2} 0 0"/>
+        <mass value="${mass_uleg}"/>
+       	<xacro:default_inertial3 mass="${mass_uleg}" width="${length_uleg}" length="${width_uleg}" />
+      </inertial>
+
+      <visual>
+        <origin xyz="0 ${width_uleg/2+0.004} ${width_uleg/2+0.003} " rpy="${PI/2} ${PI} ${PI/2}"/>
+      	<geometry>
+          <mesh filename="package://ros_delta_tr1/urdf/meshes/upper_leg.STL" scale="0.001 0.001 0.001" />
+        </geometry>
+        <material name="red"/>
+      </visual>
+
+      <collision>
+     	  <origin xyz="0 ${width_uleg/2+0.004} ${width_uleg/2} " rpy="${PI/2} ${PI} ${PI/2}"/>
+    	  <geometry>
+          <mesh filename="package://ros_delta_tr1/urdf/meshes/upper_leg.STL" scale="0.001 0.001 0.001" />
+        </geometry>
+      </collision>
+     </link>
+
+     <link name="uleg_2">
+      <inertial>
+           <origin xyz="0 ${-length_uleg/2+width_uleg/2+0.004}  0 " rpy="${PI/2} 0 0"/>
+           <mass value="${mass_uleg}"/>
+    	      <xacro:default_inertial3 mass="${mass_uleg}" width="${length_uleg}" length="${width_uleg}" />
+       </inertial>
+       <visual>
+         <origin xyz="0 ${width_uleg/2+0.004} ${width_uleg/2+0.003} " rpy="${PI/2} ${PI} ${PI/2}"/>
+    	   <geometry>
+           <mesh filename="package://ros_delta_tr1/urdf/meshes/upper_leg.STL" scale="0.001 0.001 0.001" />
+         </geometry>
+        <material name="red"/>
+       </visual>
+
+       <collision>
+  	      <origin xyz="0 ${width_uleg/2+0.004} ${width_uleg/2} " rpy="${PI/2} ${PI} ${PI/2}"/>
+  	      <geometry>
+             <mesh filename="package://ros_delta_tr1/urdf/meshes/upper_leg.STL" scale="0.001 0.001 0.001" />
+         </geometry>
+       </collision>
+     </link>
+
+     <link name="uleg_3">
+       <inertial>
+           <origin xyz="0 ${-length_uleg/2+width_uleg/2+0.004}  0 " rpy="${PI/2} 0 0"/>
+           <mass value="${mass_uleg}"/>
+           <xacro:default_inertial3 mass="${mass_uleg}" width="${length_uleg}" length="${width_uleg}" />
+       </inertial>
+       <visual>
+         <origin xyz="0 ${width_uleg/2+0.004} ${width_uleg/2+0.003} " rpy="${PI/2} ${PI} ${PI/2}"/>
+       	 <geometry>
+           <mesh filename="package://ros_delta_tr1/urdf/meshes/upper_leg.STL" scale="0.001 0.001 0.001" />
+         </geometry>
+         <material name="red"/> 
+       </visual>
+        <collision>
+          <origin xyz="0 ${width_uleg/2+0.004} ${width_uleg/2} " rpy="${PI/2} ${PI} ${PI/2}"/>
+       	  <geometry>
+            <mesh filename="package://ros_delta_tr1/urdf/meshes/upper_leg.STL" scale="0.001 0.001 0.001" />
+          </geometry>
+        </collision>
+      </link>
+
+      <link name="con1">
+        <inertial>
+          <origin xyz="0.005 0 0 " rpy="0 ${PI/2} 0"/>
+          <mass value="${mass_con}"/>
+         	<xacro:default_inertial2 mass="${mass_con}" width="0.002" length="0.05" />
+        </inertial>
+
+        <visual>
+          <origin xyz="0.005 0 0 " rpy="0 ${PI/2} 0"/>
+          <geometry>
+            <cylinder length="0.05" radius="0.002" />
+          </geometry>
+          <material name="blue"/>
+        </visual>
+
+        <collision>
+       	  <origin xyz="0.005 0 0 " rpy="0 ${PI/2} 0 "/>
+          <geometry>
+            <cylinder length="0.05" radius="0.002" />
+          </geometry>
+        </collision>
+       </link>
+
+        <link name="con2">
+          <inertial>
+            <origin xyz="0.005 0 0 " rpy="0 ${PI/2} 0"/>
+            <mass value="${mass_con}"/>
+           	<xacro:default_inertial2 mass="${mass_con}" width="0.002" length="0.05" />
+          </inertial>
+
+          <visual>
+            <origin xyz="0.005 0 0 " rpy="0 ${PI/2} 0"/>
+            <geometry>
+                <cylinder length="0.05" radius="0.002" />
+            </geometry>
+            <material name="blue"/>
+          </visual>
+          <collision>
+         	  <origin xyz="0.005 0 0 " rpy="0 ${PI/2} 0 "/>
+              <geometry>
+                  <cylinder length="0.05" radius="0.002" />
+              </geometry>
+          </collision>
+         </link>
+
+         <link name="con3">
+           <inertial>
+             <origin xyz="0.005 0 0 " rpy="0 ${PI/2} 0"/>
+             <mass value="${mass_con}"/>
+        	    <xacro:default_inertial2 mass="${mass_con}" width="0.002" length="0.05" />
+           </inertial>
+
+          <visual>
+             <origin xyz="0.005 0 0 " rpy="0 ${PI/2} 0"/>
+             <geometry>
+                 <cylinder length="0.05" radius="0.002" />
+             </geometry>
+             <material name="blue"/>
+          </visual>
+          <collision>
+          	<origin xyz="0.005 0 0 " rpy="0 ${PI/2} 0 "/>
+             <geometry>
+                 <cylinder length="0.05" radius="0.002" />
+             </geometry>
+          </collision>
+        </link>
+
+
+         <link name="con33">
+           <inertial>
+             <origin xyz="0 0 0 " rpy="0 ${PI/2} 0"/>
+             <mass value="${mass_con}"/>
+        	   <xacro:default_inertial2 mass="${mass_con}" width="0.002" length="0.05" />
+          </inertial>
+
+           <visual>
+             <origin xyz="0 0 0  " rpy="0 ${PI/2} 0"/>
+             <geometry>
+                 <cylinder length="0.05" radius="0.002" />
+             </geometry>
+             <material name="blue"/>
+           </visual>
+           <collision>
+        	    <origin xyz="0 0  0 " rpy="0 ${PI/2} 0 "/>
+              <geometry>
+                 <cylinder length="0.05" radius="0.002" />
+               </geometry>
+           </collision>
+          </link>
+
+          <link name="con23">
+            <inertial>
+              <origin xyz="0  0 0 " rpy="0 ${PI/2} 0"/>
+              <mass value="${mass_con}"/>
+           	  <xacro:default_inertial2 mass="${mass_con}" width="0.002" length="0.05" />
+            </inertial>
+
+            <visual>
+              <origin xyz="0 0 0  " rpy="0 ${PI/2} 0"/>
+              <geometry>
+                  <cylinder length="0.05" radius="0.002" />
+              </geometry>
+              <material name="blue"/>
+            </visual>
+            <collision>
+         	    <origin xyz="0 0 0 " rpy="0 ${PI/2} 0 "/>
+              <geometry>
+                  <cylinder length="0.05" radius="0.002" />
+              </geometry>
+            </collision>
+         </link>
+
+         <link name="con13">
+           <inertial>
+             <origin xyz="0 0 0 " rpy="0 ${PI/2} 0"/>
+             <mass value="${mass_con}"/>
+        	   <xacro:default_inertial2 mass="${mass_con}" width="0.002" length="0.05" />
+           </inertial>
+
+           <visual>
+             <origin xyz="0 0 0  " rpy="0 ${PI/2} 0"/>
+             <geometry>
+                 <cylinder length="0.05" radius="0.002" />
+             </geometry>
+             <material name="blue"/>
+           </visual>
+           <collision>
+        	    <origin xyz="0 0 0 " rpy="0 ${PI/2} 0 "/>
+              <geometry>
+                 <cylinder length="0.05" radius="0.002" />
+               </geometry>
+           </collision>
+        </link>
+
+
+
+
+</robot>
